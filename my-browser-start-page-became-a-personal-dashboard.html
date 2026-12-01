@@ -243,16 +243,18 @@
 <p>There is no build step and no framework. It is three files: <code>index.html</code>, <code>styles.css</code>, and <code>app.js</code>. There is also an optional Python server for Mac users who want automatic iCloud Drive sync.</p>
 <hr>
 <h4>Doesn't This Already Exist?</h4>
-<p>Yes. Homelab dashboards like <a href="https://dashy.to" target="_blank" rel="noopener noreferrer">Dashy</a>, <a href="https://homarr.dev" target="_blank" rel="noopener noreferrer">Homarr</a>, and <a href="https://gethomepage.dev" target="_blank" rel="noopener noreferrer">Homepage</a> are great projects, and a lot of people in the vCommunity run them.</p>
+<p>Yes.</p>
 <p>I wanted something smaller. No Docker, no YAML config files, and nothing to install to try it. Open a URL, add your links, and start using it. Everything is configured from the page itself.</p>
 <hr>
 <h4>How It Works 🔧</h4>
-<p>There are two ways to run it.</p>
-<p><strong>Hosted on GitHub Pages.</strong> Your favorites, tabs, and settings are saved in your own browser's <code>localStorage</code>. Nothing is sent to GitHub.</p>
+<p>There are several ways to run it.</p>
+<p><strong>1. Hosted on GitHub Pages:</strong> Your favorites, tabs, and settings are saved in your own browser's <code>localStorage</code>. Nothing is sent to GitHub.</p>
 <p><strong>Browser → localStorage</strong></p>
-<p><strong>Local server on your Mac.</strong> <code>server.py</code> serves the same page and saves every change to a <code>startpage-sync.json</code> file in iCloud Drive. Your iPhone and iPad can use it over your home Wi-Fi.</p>
+<p><strong>2. Local server on your Mac:</strong> <code>server.py</code> serves the same page and saves every change to a <code>startpage-sync.json</code> file in iCloud Drive. Your iPhone and iPad can use it over your home Wi-Fi.</p>
 <p><strong>Browser → server.py (on your Mac) → iCloud Drive <code>startpage-sync.json</code></strong></p>
 <p>Why a local server? A web page can't write to a file in iCloud Drive by itself. A browser also can't read most RSS feeds or stock data from other sites directly, because of browser security rules (CORS). <code>server.py</code> handles both. It uses only the Python 3 standard library, so there is nothing to <code>pip install</code>.</p>
+<p><strong>3. Files saved on your local drive:</strong> Open the HTML file in your favorite browser.</p>
+<p><strong>4.</strong> I save the JSON file in an iCloud Drive folder to sync it across all my Apple devices. I use the GitHub Pages site on each of them.</p>
 <hr>
 <h4>Main Tab | Weather, Favorites, and Stocks 📊</h4>
 <p>This is the tab I look at the most. Weather for five cities, with one click to switch between them. Favorites with my link sections across the top. A Stock Detail card for the tickers I watch, and a watchlist under it.</p>
@@ -264,7 +266,7 @@
 <h4>News Tab (Screen Shot):</h4>
 <img src="images/startpage-news.jpg" alt="Image">
 <hr>
-<h4>Blogs Tab</h4>
+<h4>Blogs Tab (Built-in RSS Reader)</h4>
 <p>This is where I keep up with the vCommunity. Each widget is an RSS feed:</p>
 <ul>
 <li><a href="https://williamlam.com" target="_blank" rel="noopener noreferrer">William Lam</a></li>
@@ -324,7 +326,7 @@
 <img src="images/startpage-widget-settings.jpg" alt="Image">
 <hr>
 <h4>iPhone and iPad 📱</h4>
-<p>On a phone the page collapses to one column, and the search bar stays at the top. With <code>server.py</code> running and LAN access turned on, open your Mac's address on your iPhone or iPad. Edits made on the phone save to the same iCloud Drive file.</p>
+<p>On a phone, the page collapses to one column, and the search bar stays at the top. With <code>server.py</code> running and LAN access turned on, open your Mac's address on your iPhone or iPad. Edits made on the phone save to the same iCloud Drive file. You can also open the GitHub Pages address on a mobile device and keep the JSON file somewhere all your devices can access.</p>
 <p>In Safari, <strong>Share → Add to Home Screen</strong> makes it feel like an app.</p>
 <h4>iPhone (Screen Shot):</h4>
 <img src="images/startpage-mobile.jpg" alt="Image">
