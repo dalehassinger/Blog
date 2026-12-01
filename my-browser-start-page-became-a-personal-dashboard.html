@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Browser Start Page Became a Personal Dashboard - vCROCS</title>
+    <meta name="description" content="">
+    <meta name="author" content="Dale Hassinger">
+    <link rel="stylesheet" href="style.css">
+    <script>
+    (function() {
+        var chosen = null;
+
+        // Local file:// preview cannot always share localStorage between
+        // pages (Safari isolates it per file), so an override travelling
+        // in the URL takes priority. See propagateThemeToLinks().
+        var fromURL = /[#&?]theme=(light|dark)/.exec(window.location.hash + window.location.search);
+        if (fromURL) {
+            chosen = fromURL[1];
+        }
+
+        if (!chosen) {
+            try {
+                var stored = localStorage.getItem('vcrocs-theme');
+                if (stored === 'light' || stored === 'dark') {
+                    chosen = stored;
+                }
+            } catch (error) {
+                /* storage unavailable - fall through to the OS preference */
+            }
+        }
+
+        if (chosen) {
+            document.documentElement.setAttribute('data-theme', chosen);
+        }
+    })();
+</script>
+    <script src="search-index.js" defer></script>
+    <script src="lightbox.js" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSLC6FHF36"></script>
+<script>
+  var doNotTrack = false;
+  if ( true ) {
+    var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+    var doNotTrack = (dnt == "1" || dnt == "yes");
+  }
+  if (!doNotTrack) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KSLC6FHF36');
+  }
+</script>
+    <style>
+        /* Single column layout for individual post pages */
+        .container.single-post {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 960px;
+        }
+        .container.single-post .content-area {
+            max-width: 100%;
+        }
+        .container.single-post .post-article {
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-topbar">
+    <a class="topbar-brand" href="index.html">
+        <span class="topbar-logo" aria-hidden="true"><img src="images/avatar.png" alt=""></span>
+        <span class="topbar-titles">
+            <span class="topbar-name">vCROCS</span>
+            <span class="topbar-eyebrow">By: Dale Hassinger</span>
+        </span>
+    </a>
+
+    <div class="topbar-search">
+        <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+        </span>
+        <input type="text" id="searchInput" data-site-root="" placeholder="Search posts, tags, categories..." aria-label="Search this site">
+    </div>
+
+    <div class="topbar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle light and dark scheme" title="Switch to Ops Light">
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"></path>
+            </svg>
+        </button>
+    </div>
+</header>
+    <!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <p class="sidebar-subtitle">VCF Automation, Monitoring, more...</p>
+        <div class="sidebar-social">
+                        <a href="https://github.com/dalehassinger" title="GitHub" target="_blank" rel="noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/dalehassinger/" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+            </a>
+                <a href="feed.xml" title="RSS Feed">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
+                    </svg>
+                </a>
+            <a href="https://x.com/dalehassinger" title="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+            </a>
+
+        </div>
+        <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+            <span class="hamburger-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="mobile-nav-label">Menu</span>
+        </button>
+    </div>
+    
+    <nav class="sidebar-nav" id="site-navigation">
+        <ul>
+            <li>
+                <a href="index.html">
+                    <span class="icon">🏠</span>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="archive.html">
+                    <span class="icon">📚</span>
+                    <span>Archives</span>
+                </a>
+            </li>
+                    <li>
+            <a href="About.html">
+                <span class="icon">👤</span>
+                <span>About</span>
+            </a>
+        </li>
+        <li>
+            <a href="Links.html">
+                <span class="icon">📖</span>
+                <span>Links</span>
+            </a>
+        </li>
+        <li>
+            <a href="Pics.html">
+                <span class="icon">📷</span>
+                <span>Pics</span>
+            </a>
+        </li>
+        </ul>
+    </nav>
+</aside>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sidebar = document.querySelector('.sidebar');
+        const toggle = sidebar ? sidebar.querySelector('.mobile-nav-toggle') : null;
+        const navLinks = sidebar ? sidebar.querySelectorAll('.sidebar-nav a') : [];
+
+        if (!sidebar || !toggle) {
+            return;
+        }
+
+        toggle.addEventListener('click', function() {
+            const isOpen = sidebar.classList.toggle('mobile-nav-open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('mobile-nav-open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    });
+</script>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <div class="container single-post">
+            <div class="content-area">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+                <span class="sep">/</span>
+                <a href="categories/ai.html">AI</a>
+                <span class="sep">/</span>
+                <span>My Browser Start Page Became a Personal Dashboard</span>
+    </nav>
+
+                <article class="post-article">
+                    <header>
+                        <span class="featured-eyebrow">AI</span>
+                        <h1>My Browser Start Page Became a Personal Dashboard</h1>
+                        <div class="post-meta">
+                            <time datetime="2026-12-01T01:45:50Z">
+                                November 30, 2026
+                            </time>
+                            <span>&middot;</span><span>Dale Hassinger</span>
+                        </div>
+                        <div class="tags"><a href="categories/ai.html" class="category">AI</a>
+            <a href="tags/ai.html" class="tag">#AI</a></div>
+                    </header>
+                    
+                    <img src="images/startpage-main.jpg" alt="My Browser Start Page Became a Personal Dashboard" class="featured-image" style="width: 100%; max-height: 500px; object-fit: cover; border-radius: 12px; margin-bottom: 2rem;">
+                    
+                    <div class="content">
+                        <h3>StartPage: My Browser Start Page Became a Personal Dashboard 🚀</h3>
+<p>Every morning I open the same things. My favorite links, the weather for the places I care about, a few stocks, and the VMware blogs I follow. That was a lot of browser tabs and a bookmarks bar that kept getting longer. So I built one page that has all of it.</p>
+<p>I call it StartPage. It started as a simple favorites page and kept growing. It runs on GitHub Pages, and anyone can use it. I wanted to share it with the vCommunity.</p>
+<hr>
+<h4>What is StartPage? 💡</h4>
+<p>StartPage is a personal start page and dashboard that runs in your browser. One page, organized into tabs, with widgets you add, move, and configure:</p>
+<ul>
+<li><strong>Favorites</strong> | Links organized into subject sections (General, Social, AI, Blog...) inside one widget</li>
+<li><strong>Weather</strong> | Multiple cities in one widget, with current conditions, a 3-day forecast, and 12 hours of hourly forecast</li>
+<li><strong>Sun</strong> | Sunrise, sunset, daylight hours, and a countdown to the next one</li>
+<li><strong>Stock Detail & Chart</strong> | Apple Stocks style chart with <code>1D</code> through <code>5Y</code> ranges and key stats</li>
+<li><strong>Stocks & Crypto Watchlist</strong> | A compact list of tickers with price and daily change</li>
+<li><strong>Custom News</strong> | Topic chips or any RSS feed</li>
+<li><strong>URL Status</strong> | <code>OK</code> / <code>Down</code> checks for websites and homelab hosts</li>
+<li><strong>Quick Notes</strong>, <strong>Clock & Date</strong>, and <strong>Custom Embed</strong></li>
+</ul>
+<p>There is no build step and no framework. It is three files: <code>index.html</code>, <code>styles.css</code>, and <code>app.js</code>. There is also an optional Python server for Mac users who want automatic iCloud Drive sync.</p>
+<hr>
+<h4>Doesn't This Already Exist?</h4>
+<p>Yes. Homelab dashboards like <a href="https://dashy.to" target="_blank" rel="noopener noreferrer">Dashy</a>, <a href="https://homarr.dev" target="_blank" rel="noopener noreferrer">Homarr</a>, and <a href="https://gethomepage.dev" target="_blank" rel="noopener noreferrer">Homepage</a> are great projects, and a lot of people in the vCommunity run them.</p>
+<p>I wanted something smaller. No Docker, no YAML config files, and nothing to install to try it. Open a URL, add your links, and start using it. Everything is configured from the page itself.</p>
+<hr>
+<h4>How It Works 🔧</h4>
+<p>There are two ways to run it.</p>
+<p><strong>Hosted on GitHub Pages.</strong> Your favorites, tabs, and settings are saved in your own browser's <code>localStorage</code>. Nothing is sent to GitHub.</p>
+<p><strong>Browser → localStorage</strong></p>
+<p><strong>Local server on your Mac.</strong> <code>server.py</code> serves the same page and saves every change to a <code>startpage-sync.json</code> file in iCloud Drive. Your iPhone and iPad can use it over your home Wi-Fi.</p>
+<p><strong>Browser → server.py (on your Mac) → iCloud Drive <code>startpage-sync.json</code></strong></p>
+<p>Why a local server? A web page can't write to a file in iCloud Drive by itself. A browser also can't read most RSS feeds or stock data from other sites directly, because of browser security rules (CORS). <code>server.py</code> handles both. It uses only the Python 3 standard library, so there is nothing to <code>pip install</code>.</p>
+<hr>
+<h4>Main Tab | Weather, Favorites, and Stocks 📊</h4>
+<p>This is the tab I look at the most. Weather for five cities, with one click to switch between them. Favorites with my link sections across the top. A Stock Detail card for the tickers I watch, and a watchlist under it.</p>
+<h4>Main Tab (Screen Shot):</h4>
+<img src="images/startpage-main.jpg" alt="Image">
+<hr>
+<h4>News Tab 📰</h4>
+<p>Four News widgets, one per column. Each widget has topic chips. Click a chip and it pulls the latest headlines for that topic from Google News. Each widget remembers which topic you picked last.</p>
+<h4>News Tab (Screen Shot):</h4>
+<img src="images/startpage-news.jpg" alt="Image">
+<hr>
+<h4>Blogs Tab</h4>
+<p>This is where I keep up with the vCommunity. Each widget is an RSS feed:</p>
+<ul>
+<li><a href="https://williamlam.com" target="_blank" rel="noopener noreferrer">William Lam</a></li>
+<li><a href="https://www.brockpeterson.com" target="_blank" rel="noopener noreferrer">Brock Peterson</a></li>
+<li><a href="https://cosmin.us" target="_blank" rel="noopener noreferrer">Cosmin Trif</a></li>
+<li><a href="https://www.vspeakingpodcast.com" target="_blank" rel="noopener noreferrer">Virtually Speaking Podcast</a></li>
+<li>Anthropic and OpenAI news</li>
+</ul>
+<p>If a blog has an RSS feed, you can add it. Each widget shows when it last updated and refreshes on its own.</p>
+<h4>Blogs Tab (Screen Shot):</h4>
+<img src="images/startpage-blogs.jpg" alt="Image">
+<hr>
+<h4>Stocks Tab | Stock Detail & Chart 📈</h4>
+<p>The Stock Detail widget is my favorite. Pick a ticker and a range from <code>1D</code> to <code>5Y</code>. You get an area chart with a hover tooltip, plus <code>Open</code>, <code>High</code>, <code>Low</code>, <code>Vol</code>, <code>52W H/L</code>, and <code>Prev Close</code>. It also shows pre-market and after-hours quotes.</p>
+<p>One widget can hold many tickers as pills, or you can give each ticker its own widget like I did here.</p>
+<h4>Stocks Tab (Screen Shot):</h4>
+<img src="images/startpage-stocks.jpg" alt="Image">
+<hr>
+<h4>Lab Tab | URL Status 🟢</h4>
+<p>I wanted a quick look at my homelab without opening vCenter. The URL Status widget checks a list of URLs on a schedule and shows <code>OK</code> or <code>Not Working</code>.</p>
+<ul>
+<li>Public websites are checked through a status service that returns the HTTP code</li>
+<li>Local and LAN URLs are checked directly from your browser<ul>
+<li>For a local URL, <code>OK</code> means the host answered. The browser can't read the status code for these.</li>
+</ul>
+</li>
+</ul>
+<p>It's a simple design, but it answers the question I actually have in the morning. Is the lab up?</p>
+<h4>Lab Tab (Screen Shot):</h4>
+<img src="images/startpage-lab.jpg" alt="Image">
+<hr>
+<h4>Edit Mode ✏️</h4>
+<p>Click <strong>✎</strong> to enter Edit Mode.</p>
+<ul>
+<li>Drag widgets by their handle to reorder them or move them to another column</li>
+<li>Set the number of columns per tab, from <code>1</code> to <code>6</code></li>
+<li>Move tabs left or right with the <strong>‹</strong> and <strong>›</strong> arrows, or drag tabs in the top bar</li>
+<li>Rename or delete the current tab</li>
+</ul>
+<h4>Edit Mode (Screen Shot):</h4>
+<img src="images/startpage-edit-mode.jpg" alt="Image">
+<hr>
+<h4>Add Widget</h4>
+<p>Click <strong>＋ Widget</strong> to add any of the 10 widget types to the current tab.</p>
+<h4>Add Widget (Screen Shot):</h4>
+<img src="images/startpage-add-widget.jpg" alt="Image">
+<hr>
+<h4>Widget Settings 🎨</h4>
+<p>Every widget has a <strong>⋯</strong> button for its settings. A few options work the same on every widget:</p>
+<ul>
+<li><strong>Page / Tab</strong> | Move the widget to another tab without setting it up again</li>
+<li><strong>Card Shade / Color</strong> | <code>Auto</code>, <code>Neutral</code>, <code>Blue</code>, <code>Indigo</code>, <code>Teal</code>, <code>Emerald</code>, <code>Amber</code>, <code>Rose</code>, or <code>Violet</code></li>
+<li><strong>Title and Icon</strong> | Any text and any emoji</li>
+</ul>
+<p>The Weather settings shown here also let you add, remove, and reorder cities.</p>
+<h4>Widget Settings (Screen Shot):</h4>
+<img src="images/startpage-widget-settings.jpg" alt="Image">
+<hr>
+<h4>iPhone and iPad 📱</h4>
+<p>On a phone the page collapses to one column, and the search bar stays at the top. With <code>server.py</code> running and LAN access turned on, open your Mac's address on your iPhone or iPad. Edits made on the phone save to the same iCloud Drive file.</p>
+<p>In Safari, <strong>Share → Add to Home Screen</strong> makes it feel like an app.</p>
+<h4>iPhone (Screen Shot):</h4>
+<img src="images/startpage-mobile.jpg" alt="Image">
+<hr>
+<h4>Your Data Stays Yours 🔒</h4>
+<ul>
+<li><strong>GitHub only hosts the app files.</strong> Your favorites, notes, stocks, and settings are never stored on GitHub.</li>
+<li><strong>Hosted page:</strong> everything is saved in your own browser's <code>localStorage</code>. I can't see it.</li>
+<li><strong>Local server:</strong> everything is saved to the <code>startpage-sync.json</code> path you choose. <code>.gitignore</code> excludes <code>startpage-sync.json</code> and <code>server-config.json</code>, so they never end up in a Git repo.</li>
+<li><strong>LAN access is optional.</strong> Turn it off in <strong>⚙ Settings</strong> and the server only listens on <code>127.0.0.1</code>.</li>
+<li><strong>Some features call public services.</strong> Weather comes from Open-Meteo, link icons come from Google's favicon service, and stock quotes use public sources when <code>server.py</code> isn't running. Those services see the requests the page makes.</li>
+</ul>
+<hr>
+<h4>Wish List | How Did I Do? ✅</h4>
+<ul>
+<li>✅ Tabs, columns, and drag-and-drop layout</li>
+<li>✅ Favorites with sections, plus browser bookmark <code>.html</code> import</li>
+<li>✅ Multi-city weather and sunrise / sunset</li>
+<li>✅ Stock Detail charts and a watchlist</li>
+<li>✅ News topics and RSS feeds</li>
+<li>✅ URL Status checks for the homelab</li>
+<li>✅ iCloud Drive sync across Mac, iPhone, and iPad</li>
+<li>⏳ TODO: add what you want to build next</li>
+</ul>
+<p>Not bad for a few days of work. The first commit was November 28.</p>
+<hr>
+<h4>Try It 🔗</h4>
+<p><strong>Option 1 | Hosted page (no setup):</strong></p>
+<p>1. Go to <a href="https://dalehassinger.github.io/Web-Favorites/" target="_blank" rel="noopener noreferrer">https://dalehassinger.github.io/Web-Favorites/</a></p>
+<p>2. Click <strong>✎</strong> to set up your tabs and columns</p>
+<p>3. Click <strong>＋ Widget</strong> to add widgets</p>
+<p>4. Click <strong>☁️ iCloud Sync</strong> to save a <code>startpage-sync.json</code> file you can load on your other devices</p>
+<p><strong>Option 2 | Run it on your Mac with automatic iCloud Drive sync:</strong></p>
+<p>1. Clone or download the repo from <a href="https://github.com/dalehassinger/Web-Favorites" target="_blank" rel="noopener noreferrer">https://github.com/dalehassinger/Web-Favorites</a></p>
+<p>2. Open Terminal in the repo folder</p>
+<p>3. Install the background service. It starts now and every time you log in.</p>
+<div class="code-block">
+    <button class="copy-code-button" type="button" aria-label="Copy code to clipboard">Copy</button>
+    <pre><code>./manage-service.sh install</code></pre>
+</div>
+<p>Results:</p>
+<div class="code-block">
+    <button class="copy-code-button" type="button" aria-label="Copy code to clipboard">Copy</button>
+    <pre><code>TODO: paste output</code></pre>
+</div>
+<p>Check the service, and get the URLs for your Mac and your iPhone or iPad:</p>
+<div class="code-block">
+    <button class="copy-code-button" type="button" aria-label="Copy code to clipboard">Copy</button>
+    <pre><code>./manage-service.sh status</code></pre>
+</div>
+<p>Results:</p>
+<div class="code-block">
+    <button class="copy-code-button" type="button" aria-label="Copy code to clipboard">Copy</button>
+    <pre><code>Service com.web-favorites.startpage is loaded.
+	state = running
+	pid = 64898
+		state = active
+		state = active
+	job state = running
+Mac URL:    http://127.0.0.1:8088
+LAN IP:     192.168.100.218
+iPhone/iPad: http://192.168.100.218:8088</code></pre>
+</div>
+<ul>
+<li>My server runs on port <code>8088</code>. The default is <code>8080</code>, and you can change it in <strong>⚙ Settings → Local Background Server Port</strong>.</li>
+</ul>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Task</th><th>Command</th></tr>
+</thead>
+<tbody>
+<tr><td>Install and start</td><td><code>./manage-service.sh install</code></td></tr>
+<tr><td>Status and URLs</td><td><code>./manage-service.sh status</code></td></tr>
+<tr><td>Restart</td><td><code>./manage-service.sh restart</code></td></tr>
+<tr><td>Stop and remove</td><td><code>./manage-service.sh uninstall</code></td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h4>Gotchas ⚠️</h4>
+<ul>
+<li><strong>macOS may block the service from reaching iCloud Drive.</strong></li>
+<li>If <code>~/Library/Logs/StartPage/stderr.log</code> shows <code>Operation not permitted</code>, give <strong>Full Disk Access</strong> to <code>/Library/Developer/CommandLineTools/usr/bin/python3</code> in <strong>System Settings → Privacy & Security → Full Disk Access</strong>. Then run <code>./manage-service.sh restart</code>.</li>
+<li><strong>URL Status shows <code>Not Working</code> for a lab host that is up.</strong></li>
+<li>Lab hosts use self-signed certificates. Open the URL once in the same browser and accept the certificate. After that the check works.</li>
+<li><strong>A stock shows <code>Unavailable</code>.</strong></li>
+<li>Without <code>server.py</code>, quotes come from free public sources that limit how often you can ask. Wait a few minutes and click <strong>↻</strong>. You can also add a free Finnhub API key in <strong>⚙ Settings</strong>. Clicking the row still opens the quote on Yahoo Finance.</li>
+<li><strong>Opening <code>index.html</code> as a file works, but saving to a folder doesn't.</strong></li>
+<li>Browsers block folder pickers on <code>file://</code> pages. Use the hosted page, or run <code>server.py</code>.</li>
+</ul>
+<hr>
+<h4>For the Techies 🤓</h4>
+<ul>
+<li>Plain HTML, CSS, and JavaScript. No framework and no build step.</li>
+<li><code>app.js</code> is about 4,300 lines, <code>styles.css</code> is about 1,900 lines</li>
+<li><code>server.py</code> uses only the Python 3 standard library. It serves the page and adds <code>/api/sync</code>, <code>/api/rss</code>, and <code>/api/stock-detail</code>.</li>
+<li>A macOS LaunchAgent keeps <code>server.py</code> running, and the server reloads itself when the file changes</li>
+<li>Weather and sunrise / sunset from <a href="https://open-meteo.com" target="_blank" rel="noopener noreferrer">Open-Meteo</a>. No API key needed.</li>
+<li>Hosted on GitHub Pages straight from the <code>main</code> branch</li>
+<li>TODO: how AI was used in the build</li>
+</ul>
+<p>I always appreciate feedback. Let me know what you like, and what you would add next. See you in the vCommunity!</p>
+
+                    </div>
+                    
+                    <section class="buy-me-a-coffee-section">
+    <center><b>If you found this Blog article useful and it helped you, Buy me a coffee to start my day.</b></center>
+<center><script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="dalehassinger" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script></center>
+</section>
+                    
+                    <section class="comments-section">
+    <p><center></center><script src="https://giscus.app/client.js"
+        data-repo="dalehassinger/Blog"
+        data-repo-id="MDEwOlJlcG9zaXRvcnkyNTQ4NTU1NDE="
+        data-category="General"
+        data-category-id="DIC_kwDODzDJdc4C8thH"
+        data-mapping="url"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light_high_contrast"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script></center></p>
+</section>
+                </article>
+                
+                <footer>
+                    <p><a href="index.html">← Back to vCROCS</a></p>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const backToTopButton = document.querySelector('.back-to-top');
+        if (!backToTopButton) {
+            return;
+        }
+
+        function updateBackToTopVisibility() {
+            if (window.scrollY > 240) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        }
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+        updateBackToTopVisibility();
+    });
+</script>
+</body>
+</html>
