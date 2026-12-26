@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2026 Year in Review | Learning, Building, Sharing - vCROCS</title>
+    <meta name="description" content="">
+    <meta name="author" content="Dale Hassinger">
+    <link rel="stylesheet" href="style.css">
+    <script>
+    (function() {
+        var chosen = null;
+
+        // Local file:// preview cannot always share localStorage between
+        // pages (Safari isolates it per file), so an override travelling
+        // in the URL takes priority. See propagateThemeToLinks().
+        var fromURL = /[#&?]theme=(light|dark)/.exec(window.location.hash + window.location.search);
+        if (fromURL) {
+            chosen = fromURL[1];
+        }
+
+        if (!chosen) {
+            try {
+                var stored = localStorage.getItem('vcrocs-theme');
+                if (stored === 'light' || stored === 'dark') {
+                    chosen = stored;
+                }
+            } catch (error) {
+                /* storage unavailable - fall through to the OS preference */
+            }
+        }
+
+        if (chosen) {
+            document.documentElement.setAttribute('data-theme', chosen);
+        }
+    })();
+</script>
+    <script src="search-index.js" defer></script>
+    <script src="lightbox.js" defer></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-KSLC6FHF36"></script>
+<script>
+  var doNotTrack = false;
+  if ( true ) {
+    var dnt = (navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack);
+    var doNotTrack = (dnt == "1" || dnt == "yes");
+  }
+  if (!doNotTrack) {
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-KSLC6FHF36');
+  }
+</script>
+    <style>
+        /* Single column layout for individual post pages */
+        .container.single-post {
+            grid-template-columns: minmax(0, 1fr);
+            max-width: 960px;
+        }
+        .container.single-post .content-area {
+            max-width: 100%;
+        }
+        .container.single-post .post-article {
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <header class="site-topbar">
+    <a class="topbar-brand" href="index.html">
+        <span class="topbar-logo" aria-hidden="true"><img src="images/avatar.png" alt=""></span>
+        <span class="topbar-titles">
+            <span class="topbar-name">vCROCS</span>
+            <span class="topbar-eyebrow">By: Dale Hassinger</span>
+        </span>
+    </a>
+
+    <div class="topbar-search">
+        <span class="search-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"></line>
+            </svg>
+        </span>
+        <input type="text" id="searchInput" data-site-root="" placeholder="Search posts, tags, categories..." aria-label="Search this site">
+    </div>
+
+    <div class="topbar-actions">
+        <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Toggle light and dark scheme" title="Switch to Ops Light">
+            <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+            </svg>
+            <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"></path>
+            </svg>
+        </button>
+    </div>
+</header>
+    <!-- Sidebar Navigation -->
+<aside class="sidebar">
+    <div class="sidebar-header">
+        <p class="sidebar-subtitle">VCF Automation, Monitoring, more...</p>
+        <div class="sidebar-social">
+                        <a href="https://github.com/dalehassinger" title="GitHub" target="_blank" rel="noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+                </svg>
+            </a>
+            <a href="https://www.linkedin.com/in/dalehassinger/" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                </svg>
+            </a>
+                <a href="feed.xml" title="RSS Feed">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6.18 15.64a2.18 2.18 0 0 1 2.18 2.18C8.36 19 7.38 20 6.18 20C5 20 4 19 4 17.82a2.18 2.18 0 0 1 2.18-2.18M4 4.44A15.56 15.56 0 0 1 19.56 20h-2.83A12.73 12.73 0 0 0 4 7.27V4.44m0 5.66a9.9 9.9 0 0 1 9.9 9.9h-2.83A7.07 7.07 0 0 0 4 12.93V10.1z"/>
+                    </svg>
+                </a>
+            <a href="https://x.com/dalehassinger" title="X (Twitter)" target="_blank" rel="noopener noreferrer">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+            </a>
+
+        </div>
+        <button class="mobile-nav-toggle" type="button" aria-expanded="false" aria-controls="site-navigation">
+            <span class="hamburger-lines" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+            </span>
+            <span class="mobile-nav-label">Menu</span>
+        </button>
+    </div>
+    
+    <nav class="sidebar-nav" id="site-navigation">
+        <ul>
+            <li>
+                <a href="index.html">
+                    <span class="icon">🏠</span>
+                    <span>Home</span>
+                </a>
+            </li>
+            <li>
+                <a href="archive.html">
+                    <span class="icon">📚</span>
+                    <span>Archives</span>
+                </a>
+            </li>
+                    <li>
+            <a href="About.html">
+                <span class="icon">👤</span>
+                <span>About</span>
+            </a>
+        </li>
+        <li>
+            <a href="Links.html">
+                <span class="icon">📖</span>
+                <span>Links</span>
+            </a>
+        </li>
+        <li>
+            <a href="Pics.html">
+                <span class="icon">📷</span>
+                <span>Pics</span>
+            </a>
+        </li>
+        </ul>
+    </nav>
+</aside>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sidebar = document.querySelector('.sidebar');
+        const toggle = sidebar ? sidebar.querySelector('.mobile-nav-toggle') : null;
+        const navLinks = sidebar ? sidebar.querySelectorAll('.sidebar-nav a') : [];
+
+        if (!sidebar || !toggle) {
+            return;
+        }
+
+        toggle.addEventListener('click', function() {
+            const isOpen = sidebar.classList.toggle('mobile-nav-open');
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        navLinks.forEach(function(link) {
+            link.addEventListener('click', function() {
+                if (window.innerWidth <= 768) {
+                    sidebar.classList.remove('mobile-nav-open');
+                    toggle.setAttribute('aria-expanded', 'false');
+                }
+            });
+        });
+    });
+</script>
+
+    <!-- Main Content -->
+    <div class="main-wrapper">
+        <div class="container single-post">
+            <div class="content-area">
+                <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+                <span class="sep">/</span>
+                <a href="index.html">Latest</a>
+                <span class="sep">/</span>
+                <span>2026 Year in Review | Learning, Building, Sharing</span>
+    </nav>
+
+                <article class="post-article">
+                    <header>
+                        
+                        <h1>2026 Year in Review | Learning, Building, Sharing</h1>
+                        <div class="post-meta">
+                            <time datetime="2026-12-26T19:12:17Z">
+                                December 26, 2026
+                            </time>
+                            <span>&middot;</span><span>Dale Hassinger</span>
+                        </div>
+                        
+                    </header>
+                    
+                    <img src="images/2026-by-the-numbers.png" alt="2026 Year in Review | Learning, Building, Sharing" class="featured-image" style="width: 100%; max-height: 500px; object-fit: cover; border-radius: 12px; margin-bottom: 2rem;">
+                    
+                    <div class="content">
+                        <h3>Another Year of Learning, Building, Sharing, and Giving Back 🚀</h3>
+<p>As 2026 comes to an end, I wanted to take some time to look back at another year of learning, blogging, developing solutions, and giving back to the VMware community.</p>
+<p>Technology has always been a passion of mine. I can honestly say that I probably enjoy working with technology more today than ever. With everything happening around <strong>VMware Cloud Foundation (VCF)</strong> and <strong>Artificial Intelligence (AI)</strong>, there is always something new to learn, build, and share.</p>
+<hr>
+<h2>The Short Version ⚡</h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>2026</th><th>Highlight</th></tr>
+</thead>
+<tbody>
+<tr><td>📊 <strong>Blog</strong></td><td>Nearly 30,000 page views</td></tr>
+<tr><td>📣 <strong>LinkedIn and X</strong></td><td>Nearly 150,000 impressions</td></tr>
+<tr><td>🏠 <strong>Most-viewed post</strong></td><td><a href="https://www.vcrocs.info/vcf-9-1-minimum-lab.html" target="_blank" rel="noopener noreferrer">VCF 9.1 - Minimum Lab Build</a></td></tr>
+<tr><td>🥉 <strong>VMware Hackathon</strong></td><td>Third place. Four competitions and four podium finishes</td></tr>
+<tr><td>🎓 <strong>Certification</strong></td><td>VCP - VMware Cloud Foundation 9.0 Administrator</td></tr>
+<tr><td>🤖 <strong>More of this in 2027</strong></td><td>Local AI models and AI integration with VCF Operations</td></tr>
+</tbody>
+</table>
+</div>
+<hr>
+<h2>Why I Blog ✍️</h2>
+<p>A lot of my blog posts start with a simple question.</p>
+<blockquote>💡 Can I do this with VMware Cloud Foundation?</blockquote>
+<p>That question usually leads to spending some time in my home lab, working with APIs, writing PowerShell or Python code, building dashboards, creating Management Packs, or testing a new use case.</p>
+<p>Once I figure something out, I like to document it and share it with others.</p>
+<p>Throughout my career, I have spent countless hours searching the Internet for solutions to technical problems. Many times, I found the answer on someone else's blog.</p>
+<p><strong>Blogging is my way of returning the favor.</strong></p>
+<p>I also use my own blog as a technical reference. There have been plenty of times when I needed to remember how I configured something and ended up searching my own website for the answer.</p>
+<hr>
+<h2>2026 by the Numbers 📊</h2>
+<p>Here is a look at some of the statistics from my website and social media platforms.</p>
+<img src="images/2026-by-the-numbers.png" alt="Image">
+<h3>Website Analytics</h3>
+<p>Google Analytics recorded the following activity on <a href="https://www.vcrocs.info" target="_blank" rel="noopener noreferrer">vCROCS.info</a> between January 1 and December 26, 2026.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Metric</th><th>2026 Results</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Page views</strong></td><td><strong>30k</strong></td></tr>
+<tr><td>Active users</td><td>21k</td></tr>
+<tr><td>New users</td><td>21k</td></tr>
+<tr><td>Total users</td><td>21k</td></tr>
+<tr><td>Engaged sessions</td><td>5k</td></tr>
+<tr><td>Tracked events</td><td>95k</td></tr>
+<tr><td>Engagement rate</td><td>21%</td></tr>
+<tr><td>Average daily page views</td><td>85</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Nearly 30,000 page views!</strong></p>
+<p>When I sit down in my home lab to document something I have been working on, I rarely think about how many people might eventually access that information.</p>
+<p>Looking at these numbers puts things into perspective.</p>
+<hr>
+<h2>What Were People Reading? 📖</h2>
+<p>One of the things I was most curious about was which blog posts received the most views throughout the year.</p>
+<h3>Top 10 Most-Viewed Blog Posts</h3>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Rank</th><th>Blog Post</th><th>Published</th></tr>
+</thead>
+<tbody>
+<tr><td>🥇</td><td><a href="https://www.vcrocs.info/vcf-9-1-minimum-lab.html" target="_blank" rel="noopener noreferrer">VCF 9.1 - Minimum Lab Build</a></td><td>Jun 2026</td></tr>
+<tr><td>🥈</td><td><a href="https://www.vcrocs.info/vcf-operations-ideas-for-practical-and-effective-dashboards.html" target="_blank" rel="noopener noreferrer">VCF Operations - Ideas for Practical and Effective Dashboards</a></td><td>Oct 2024</td></tr>
+<tr><td>🥉</td><td><a href="https://www.vcrocs.info/vcf-operations-custom-summary.html" target="_blank" rel="noopener noreferrer">VCF Operations - Custom Summary</a></td><td>Jan 2026</td></tr>
+<tr><td>4</td><td><a href="https://www.vcrocs.info/vmug-connect-2026-minneapolis.html" target="_blank" rel="noopener noreferrer">VMUG Connect 2026 - Minneapolis</a></td><td>Apr 2026</td></tr>
+<tr><td>5</td><td><a href="https://www.vcrocs.info/vmware-aria-operations-use-vcenter-tags-custom-groups-super-metrics-to-get-vm-details.html" target="_blank" rel="noopener noreferrer">VMware Aria Operations - Using vCenter Tags, Custom Groups and Super Metrics to Get VM Details</a></td><td>Jan 2024</td></tr>
+<tr><td>6</td><td><a href="https://www.vcrocs.info/vcommunity-mp-windows-servers-services.html" target="_blank" rel="noopener noreferrer">vCommunity MP - Windows Servers Services</a></td><td>Nov 2025</td></tr>
+<tr><td>7</td><td><a href="https://www.vcrocs.info/vcf-operations-dashboard-esxi-tiered-memory.html" target="_blank" rel="noopener noreferrer">VCF Operations Dashboard - ESXi Tiered Memory</a></td><td>Oct 2024</td></tr>
+<tr><td>8</td><td><a href="https://www.vcrocs.info/vcf-9-1-minimum-lab-updated.html" target="_blank" rel="noopener noreferrer">VCF 9.1 - Minimum Lab Updated (Level 2)</a></td><td>Jun 2026</td></tr>
+<tr><td>9</td><td><a href="https://www.vcrocs.info/vmware-aria-operations-servicenow-management-pack.html" target="_blank" rel="noopener noreferrer">VMware Aria Operations - ServiceNow Management Pack</a></td><td>Dec 2023</td></tr>
+<tr><td>10</td><td><a href="https://www.vcrocs.info/powershell-script-as-a-web-api-server.html" target="_blank" rel="noopener noreferrer">PowerShell Script as a Web/API Server</a></td><td>Apr 2025</td></tr>
+</tbody>
+</table>
+</div>
+<p><em>Rankings are based on page views during 2026 through December 26, regardless of the original publication date.</em></p>
+<h3>Home Labs Are Still Popular 🏠</h3>
+<p>My most-viewed technical blog post was <strong>VCF 9.1 - Minimum Lab Build</strong>.</p>
+<p>Combined with my Level 2 lab update, those two articles generated <strong>1,267 page views</strong>.</p>
+<p>I have always been a big believer in having a home lab. Having an environment where you can install software, test configurations, break things, troubleshoot problems, and start over is one of the best ways to learn.</p>
+<blockquote>Sometimes I learn more when something doesn't work than when everything works the first time.</blockquote>
+<p>With the continued evolution of VMware Cloud Foundation, I expect there will continue to be interest in building home labs while keeping hardware requirements, power consumption, and costs under control.</p>
+<h3>VCF Operations Continues to Be a Favorite 📈</h3>
+<p>Anyone who knows me probably isn't surprised to see several VCF Operations articles on this list.</p>
+<p>Two of my articles related to dashboards and custom summaries generated a combined <strong>952 page views</strong>.</p>
+<img src="images/custom-summaries-06.png" alt="Image">
+<p>Some of my favorite topics to work on this year included:</p>
+<ul>
+<li><strong>Dashboards and Views</strong> | Custom Dashboards, Custom Summaries, Application and Infrastructure Observability</li>
+<li><strong>Metrics and Data</strong> | Super Metrics, Custom Groups, vCenter Tags, Management Pack Builder, API Integrations</li>
+<li><strong>Optimization</strong> | Memory Tiering, Capacity Planning and Cost Optimization, Automation and Remediation</li>
+</ul>
+<p>I always tell people:</p>
+<blockquote>You can monitor just about anything with VCF Operations as long as you can access the API.</blockquote>
+<p>I continue to enjoy putting that statement to the test.</p>
+<hr>
+<h2>Management Pack Builder 🔧</h2>
+<p>Management Pack Builder continues to be one of my favorite capabilities within VCF Operations.</p>
+<p>I enjoy finding ways to bring additional information into VCF Operations and correlate that information with the virtual infrastructure.</p>
+<p>Some of the projects and use cases I worked on included:</p>
+<ul>
+<li><a href="https://www.vcrocs.info/vcommunity-mp-windows-servers-services.html" target="_blank" rel="noopener noreferrer">Windows Services</a></li>
+<li>Synology NAS</li>
+<li>VMware Security Advisories</li>
+<li><a href="https://www.vcrocs.info/vcf-operations-zoom-mp.html" target="_blank" rel="noopener noreferrer">Zoom Service Availability</a></li>
+<li><a href="https://www.vcrocs.info/vcf-operations-dashboard-esxi-tiered-memory.html" target="_blank" rel="noopener noreferrer">Memory Tiering</a></li>
+<li>Infrastructure and Application Health</li>
+<li>Custom REST API Integrations</li>
+</ul>
+<p>One of the things I like about Management Pack Builder is the ability to <strong>take an idea and turn it into something that can provide operational value</strong>.</p>
+<p>Sometimes the information needed to troubleshoot a problem already exists in another application. You just need a way to bring that information together.</p>
+<p>And sometimes you just need to build a dashboard for Santa to monitor Christmas operations! 🎅</p>
+<hr>
+<h2>Where Is Everyone Coming From? 🌎</h2>
+<p>Another interesting part of reviewing Google Analytics was seeing the geographic distribution of traffic to my website.</p>
+<p>The following are the top 10 countries by active users.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Rank</th><th>Country</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>🇸🇬 Singapore</td></tr>
+<tr><td>2</td><td>🇨🇳 China</td></tr>
+<tr><td>3</td><td>🇺🇸 United States</td></tr>
+<tr><td>4</td><td>🇮🇳 India</td></tr>
+<tr><td>5</td><td>🇩🇪 Germany</td></tr>
+<tr><td>6</td><td>🇬🇧 United Kingdom</td></tr>
+<tr><td>7</td><td>🇧🇷 Brazil</td></tr>
+<tr><td>8</td><td>🇫🇷 France</td></tr>
+<tr><td>9</td><td>🇦🇺 Australia</td></tr>
+<tr><td>10</td><td>🇨🇦 Canada</td></tr>
+</tbody>
+</table>
+</div>
+<p>While reviewing these statistics, I noticed a significant amount of traffic from Singapore and China with very little recorded engagement. Some of this activity could be associated with automated traffic or web crawlers.</p>
+<p>Being someone who enjoys working with monitoring and analytics, I wanted to dig a little deeper.</p>
+<h3>Where Are People Engaging With the Content?</h3>
+<p>Looking at engaged sessions provides another perspective.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Country</th><th>Engaged Sessions</th><th></th></tr>
+</thead>
+<tbody>
+<tr><td>🇺🇸 United States</td><td><strong>2,036</strong></td><td><code>████████████████████▍</code></td></tr>
+<tr><td>🇸🇬 Singapore</td><td>462</td><td><code>████▋</code></td></tr>
+<tr><td>🇮🇳 India</td><td>321</td><td><code>███▎</code></td></tr>
+<tr><td>🇬🇧 United Kingdom</td><td>249</td><td><code>██▌</code></td></tr>
+<tr><td>🇩🇪 Germany</td><td>201</td><td><code>██</code></td></tr>
+<tr><td>🇦🇺 Australia</td><td>174</td><td><code>█▊</code></td></tr>
+<tr><td>🇫🇷 France</td><td>143</td><td><code>█▍</code></td></tr>
+<tr><td>🇧🇷 Brazil</td><td>134</td><td><code>█▍</code></td></tr>
+<tr><td>🇨🇦 Canada</td><td>127</td><td><code>█▎</code></td></tr>
+<tr><td>🇳🇱 Netherlands</td><td>105</td><td><code>█</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>The United States accounted for more than 40% of all engaged sessions.</strong></p>
+<p>It still amazes me that something I work on in my home lab in small-town Pennsylvania can be accessed by someone on the other side of the world.</p>
+<p>That is one of the things I enjoy most about the VMware community.</p>
+<hr>
+<h2>Sharing With the Community | LinkedIn and X 📣</h2>
+<p>LinkedIn and X continue to be the two primary social media platforms I use to share my blog posts, projects, code, and experiences.</p>
+<p>Between the two platforms, my content generated <strong>nearly 150,000 impressions</strong>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Metric</th><th>LinkedIn</th><th>X</th><th>Combined</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Impressions</strong></td><td>125k</td><td>25k</td><td><strong>150k</strong></td></tr>
+<tr><td>Reported Engagements</td><td>3k</td><td>1k</td><td>4k</td></tr>
+<tr><td>Reactions and Likes</td><td>3k</td><td>500</td><td>3.5k</td></tr>
+</tbody>
+</table>
+</div>
+<p><em>LinkedIn statistics cover January 1 through December 26, 2026. X statistics cover the rolling one-year reporting period ending December 26. Each platform calculates engagement differently.</em></p>
+<p>I found it interesting that <strong>more than half of my LinkedIn impressions came from people outside my existing network</strong>.</p>
+<p>That is one of the benefits of sharing technical content publicly. You never know who might come across a post or what problem they might be trying to solve.</p>
+<p>One thing that surprised me was the difference between LinkedIn and X.</p>
+<ul>
+<li><strong>LinkedIn</strong> generated more than five times as many impressions</li>
+<li><strong>X</strong> generated approximately seven times as many reposts</li>
+</ul>
+<p>Both platforms continue to provide value when sharing information with the VMware community.</p>
+<hr>
+<h2>Artificial Intelligence 🤖</h2>
+<p>I don't think I could write a 2026 year in review without talking about Artificial Intelligence.</p>
+<p>AI has changed how I approach learning, troubleshooting, programming, documentation, and application development.</p>
+<p>I have been using PowerShell for many years, primarily because of VMware PowerCLI. This year, AI helped me expand what I could develop and <strong>how quickly I could go from an idea to a working solution</strong>.</p>
+<p>Some of the technologies and projects I spent time working with included:</p>
+<ul>
+<li><strong>AI Models</strong> | Artificial Intelligence and Large Language Models (LLMs), Local AI Models Running on Apple Silicon, Ollama</li>
+<li><strong>Connecting AI to Data</strong> | Model Context Protocol (MCP) Servers, Retrieval-Augmented Generation (RAG), AI Integration With VMware Infrastructure</li>
+<li><strong>Development</strong> | Python, PowerShell, and Swift Development, AI-Assisted Application Development</li>
+<li><strong>Operations</strong> | Automated Documentation and Reporting, AI-Assisted Infrastructure Monitoring and Troubleshooting</li>
+</ul>
+<h3>AI and VMware Cloud Foundation</h3>
+<p>One of the areas I find particularly interesting is combining AI with the operational data already available within VMware Cloud Foundation.</p>
+<p>Think about all the information available within VCF Operations, VCF Operations for Logs, vCenter, NSX, and other infrastructure components.</p>
+<p><strong>Now imagine being able to interact with that information using natural language.</strong></p>
+<ul>
+<li>💬 <em>Why is this virtual machine performing poorly?</em></li>
+<li>💬 <em>What changed in my environment over the past 24 hours?</em></li>
+<li>💬 <em>Which workloads are consuming the most resources?</em></li>
+<li>💬 <em>What opportunities exist to reduce infrastructure costs?</em></li>
+<li>💬 <em>Are there any configuration issues I should address?</em></li>
+<li>💬 <em>Can you generate an infrastructure health report?</em></li>
+</ul>
+<p>The possibilities continue to grow.</p>
+<p>I also spent time exploring local AI models and how organizations could use AI in environments where sending operational data to an external AI provider may not be an option.</p>
+<p>I expect this to be an area where I spend a lot more time in 2027.</p>
+<hr>
+<h2>From an Idea to a Working Application 💡</h2>
+<p>One of the things I enjoy most about AI-assisted development is how quickly I can test an idea.</p>
+<p>There have been several occasions this year when I had an idea for an application while driving, discussed the requirements with an AI assistant using Apple CarPlay, and continued developing the solution when I returned home.</p>
+<p><strong>Idea → Voice conversation in the car → Working application at home</strong></p>
+<p>Some of the projects I worked on included:</p>
+<ul>
+<li>PowerShell MCP Servers</li>
+<li>vCenter Inventory and Reporting Applications</li>
+<li><a href="https://www.vcrocs.info/dbh-insights-cross-platform-vcenter-inventory.html" target="_blank" rel="noopener noreferrer">RVTools-Style Inventory Dashboards</a></li>
+<li><a href="https://www.vcrocs.info/dbh-insights-cross-platform-vcenter-inventory.html" target="_blank" rel="noopener noreferrer">Infrastructure Topology and Impact Analysis</a></li>
+<li>Network Switch Monitoring</li>
+<li><a href="https://www.vcrocs.info/vcommunity-observability-dashboards-and-local-ai-for-vmware.html" target="_blank" rel="noopener noreferrer">Local AI Knowledge Bases</a></li>
+<li>Automated Meeting Transcription and Summaries</li>
+<li>VMware Certification Practice Applications</li>
+</ul>
+<img src="images/homeview-home-a.png" alt="Image">
+<p>I find myself asking the same question more frequently these days.</p>
+<blockquote>What else can I build?</blockquote>
+<p>It is a fun time to be working in technology. 😎</p>
+<hr>
+<h2>VMware Explore 2026 🎤</h2>
+<p>VMware Explore continues to be one of my favorite events of the year.</p>
+<p>There is always something new to learn, but one of the things I enjoy most is reconnecting with friends and colleagues from around the world.</p>
+<img src="images/D682FBDF-3116-49B6-9066-7773EF7F9A90.jpg" alt="Image">
+<p>Some of my highlights from <a href="https://www.vcrocs.info/vmware-explore-2026-my-eperience.html" target="_blank" rel="noopener noreferrer">VMware Explore 2026 in Las Vegas</a> included:</p>
+<ul>
+<li><strong>Presenting</strong> a QuickTalk on advanced use cases for Management Packs</li>
+<li><strong>Co-presenting</strong> an Expert-led Workshop covering Upgrade Planner and PowerCLI</li>
+<li><strong>Supporting</strong> VMware Hands-on Labs</li>
+<li><strong>Participating</strong> in the VMware Hackathon</li>
+<li><strong>Meeting</strong> members of the VMware community</li>
+<li><strong>Learning</strong> about the latest VMware Cloud Foundation capabilities</li>
+<li><strong>Discussing</strong> AI, automation, and observability use cases</li>
+</ul>
+<p>There are conversations that happen between sessions, in the Hands-on Labs area, and at community events that are just as valuable as attending the technical sessions.</p>
+<hr>
+<h2>VMware Hackathon 🏆</h2>
+<p>The VMware Hackathon continues to be one of the highlights of VMware Explore for me.</p>
+<p>This year, our team finished in <strong>third place</strong>.</p>
+<img src="images/Explore-2026-Hackathon-people.jpg" alt="Image">
+<p>Over our last four Hackathon competitions, our results have been:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Competition</th><th>Result</th></tr>
+</thead>
+<tbody>
+<tr><td>2023</td><td>🥈 Second Place</td></tr>
+<tr><td>2024</td><td>🥈 Second Place</td></tr>
+<tr><td>2025</td><td>🥇 <strong>First Place</strong></td></tr>
+<tr><td>2026</td><td>🥉 Third Place</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Four competitions and four podium finishes!</strong></p>
+<p>What I enjoy most about the Hackathon is bringing together people with different technical backgrounds, coming up with an idea, and working together to build something within a limited amount of time.</p>
+<p>There is always something to learn from the other team members and the solutions developed by the other teams.</p>
+<p>I am already looking forward to the next one.</p>
+<hr>
+<h2>Giving Back to the VMware Community 🤝</h2>
+<p>I have been fortunate to participate in several VMware community programs over the years.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Program</th><th>Since</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>VMware vExpert</strong></td><td>2020</td></tr>
+<tr><td><strong>VMware vExpert VCF</strong></td><td>2025</td></tr>
+<tr><td><strong>VMware {code} Coach</strong></td><td>2025</td></tr>
+</tbody>
+</table>
+</div>
+<p>These programs have provided opportunities to meet people from around the world who share similar technical interests.</p>
+<p>Whether it is writing a blog, sharing code, answering a question, presenting at an event, or helping someone troubleshoot an issue, there are many ways to contribute to the community.</p>
+<blockquote>You don't have to know everything to start sharing what you know.</blockquote>
+<p>Something that seems simple to you might be exactly what someone else has been trying to figure out for days.</p>
+<hr>
+<h2>Never Stop Learning 🎓</h2>
+<p>One of my personal accomplishments toward the end of 2026 was passing the <strong>VMware Certified Professional - VMware Cloud Foundation 9.0 Administrator</strong> exam. ✅</p>
+<p>Even after working with VMware technologies for many years, there is always something new to learn.</p>
+<p>Preparing for the exam gave me an opportunity to revisit areas of the platform that I may not work with every day.</p>
+<p>I also used AI to help develop a custom practice exam application as part of my preparation.</p>
+<p>It was another example of combining two things I enjoy doing, learning technology and developing applications.</p>
+<p>Technology is changing quickly, and keeping up with those changes requires making time to learn.</p>
+<p>Fortunately, I still enjoy doing that.</p>
+<hr>
+<h2>Looking Ahead to 2027 🔭</h2>
+<p>I already have more ideas for projects and blog posts than I have time to complete.</p>
+<p>Some of the areas I would like to focus on in 2027 include:</p>
+<h3>VMware Cloud Foundation</h3>
+<ul>
+<li><strong>Operate</strong> | VCF Operations and Automation, Advanced Dashboards and Reporting, Custom Management Packs, Application Observability</li>
+<li><strong>Optimize</strong> | Memory Tiering, Infrastructure Optimization, Cost Management</li>
+<li><strong>Learn</strong> | Home Lab Configurations</li>
+</ul>
+<h3>Artificial Intelligence</h3>
+<ul>
+<li><strong>Run</strong> | VMware Private AI, Local LLMs</li>
+<li><strong>Build</strong> | AI Agents, MCP Servers, Infrastructure Knowledge Bases</li>
+<li><strong>Operate</strong> | AI-Assisted Infrastructure Troubleshooting, AI Integration With VCF Operations, Automated Remediation</li>
+</ul>
+<h3>Application Development</h3>
+<ul>
+<li><strong>Languages</strong> | PowerShell and PowerCLI, Python, Swift, Rust</li>
+<li><strong>Approach</strong> | API Integrations, Containerized Applications, AI-Assisted Development</li>
+</ul>
+<h3>Community</h3>
+<ul>
+<li>Publishing more technical blogs</li>
+<li>Sharing more code and examples</li>
+<li>Participating in VMware community events</li>
+<li>Presenting technical sessions</li>
+<li>Mentoring students interested in technology</li>
+<li>Helping others get started with VMware Cloud Foundation and AI</li>
+</ul>
+<p>I would also like to spend more time <strong>helping the next generation of technology professionals</strong> understand the opportunities available to them.</p>
+<p>I have benefited from people throughout my career who were willing to share their knowledge and experiences. I would like to do the same for others.</p>
+<hr>
+<h2>Thank You! 🙏</h2>
+<p>Thank you to <strong>everyone who took the time</strong> to read my posts, leave a comment, share content, ask a question, provide feedback, or reach out to discuss an idea.</p>
+<p>Thank you to <strong>my coworkers, customers, friends, and members of the VMware community</strong> who continue to challenge me with new questions and use cases. Many of those conversations eventually turn into home lab projects and blog posts.</p>
+<p>I started blogging because I wanted to document what I was learning and give something back to a community that has helped me throughout my career.</p>
+<p>That continues to be my motivation today.</p>
+<p>As I look back at 2026, I realize how fortunate I am to work in a profession that I also consider a hobby.</p>
+<p>I get to spend my workday discussing technology and then go home and spend my free time experimenting with more technology.</p>
+<p>And with everything happening around AI, I think I am having more fun today than ever.</p>
+<p><strong>Here's to another year of learning, building, sharing, and giving back.</strong></p>
+<blockquote>Never stop learning. Never stop sharing. 🤘</blockquote>
+<p><strong>Happy New Year!</strong> 🎉</p>
+
+                    </div>
+                    
+                    <section class="buy-me-a-coffee-section">
+    <center><b>If you found this Blog article useful and it helped you, Buy me a coffee to start my day.</b></center>
+<center><script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="dalehassinger" data-color="#FFDD00" data-emoji=""  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script></center>
+</section>
+                    
+                    <section class="comments-section">
+    <p><center></center><script src="https://giscus.app/client.js"
+        data-repo="dalehassinger/Blog"
+        data-repo-id="MDEwOlJlcG9zaXRvcnkyNTQ4NTU1NDE="
+        data-category="General"
+        data-category-id="DIC_kwDODzDJdc4C8thH"
+        data-mapping="url"
+        data-strict="1"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="light_high_contrast"
+        data-lang="en"
+        data-loading="lazy"
+        crossorigin="anonymous"
+        async>
+</script></center></p>
+</section>
+                </article>
+                
+                <footer>
+                    <p><a href="index.html">← Back to vCROCS</a></p>
+                </footer>
+            </div>
+        </div>
+    </div>
+    <button class="back-to-top" type="button" aria-label="Back to top" title="Back to top">↑</button>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const backToTopButton = document.querySelector('.back-to-top');
+        if (!backToTopButton) {
+            return;
+        }
+
+        function updateBackToTopVisibility() {
+            if (window.scrollY > 240) {
+                backToTopButton.classList.add('visible');
+            } else {
+                backToTopButton.classList.remove('visible');
+            }
+        }
+
+        backToTopButton.addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        window.addEventListener('scroll', updateBackToTopVisibility, { passive: true });
+        updateBackToTopVisibility();
+    });
+</script>
+</body>
+</html>
